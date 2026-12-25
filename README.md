@@ -4,6 +4,19 @@
 
 Ouvrez **cartons.html** dans un navigateur récent. Le fichier fonctionne hors ligne. Il ne demande ni compte ni envoi de vos tarifs. Seul le lien vers les formules ouvre un site externe.
 
+## Quand 400 boîtes coûtent moins que 380
+
+Le 25 décembre 2026, le simulateur de la [référence PF50 chez RAJA Suisse](https://www.rajapack.ch/fr_CH/caisses-cartons-containers/caisses-boites-specifiques/caisse-carton-brune-pour-produits-plats_skuPF50.html) affichait ces montants pour des colis de 20 boîtes.
+
+| Quantité prévue | Total HT | Palier suivant | Total HT | Baisse de la facture HT |
+|---:|---:|---:|---:|---:|
+| 380 | 1 121,00 CHF | 400 | 1 044,00 CHF | 77,00 CHF |
+| 780 | 2 035,80 CHF | 800 | 1 808,00 CHF | 227,80 CHF |
+
+**Refaire le premier calcul.** Entrez un besoin de 380. Dans les deux colonnes, mettez 20 pièces par carton et un multiple de 1. Pour A, entrez 59 CHF par carton et un minimum de 19 cartons. Pour B, entrez 52,20 CHF et un minimum de 20 cartons. Ces minimums reproduisent les deux scénarios. Le fichier ne lit pas automatiquement les paliers.
+
+**Où s’arrêter ?** Réglez le minimum A à 1, gardez le minimum B à 20 et saisissez successivement 340 puis 360 dans « Besoin en pièces ». Les prix saisis restent fixes et ne valent que pour les paliers étudiés. À 340 boîtes, la commande de 400 coûterait 41 CHF de plus. À 360, elle coûte 18 CHF de moins. Ce sont des calculs à partir de la grille observée. Vérifiez les tarifs actuels, la place en stock et les frais avant de décider. Aucune commande passée, aucune affiliation au fournisseur.
+
 ## Le prix à la pièce peut inverser la décision
 
 Pour 400 pièces, A vend 100 pièces à 39 CHF et B en vend 150 à 41 CHF. Si les deux imposent des paires de cartons, A coûte 156 CHF et B coûte 164 CHF. Passez le multiple de B à 1. Trois cartons suffisent et B revient à 123 CHF. Exemple fictif.
