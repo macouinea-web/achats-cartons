@@ -1,6 +1,6 @@
 # Comparer deux offres en cartons entiers
 
-[Télécharger le calculateur gratuit](https://github.com/macouinea-web/achats-cartons/releases/latest/download/cartons.html) · [Formules Excel pour les multiples sans minimum](https://gist.github.com/macouinea-web/7f4fed826cd50f7d485618513fa088b7)
+[Télécharger le calculateur gratuit](https://github.com/macouinea-web/achats-cartons/releases/latest/download/cartons.html) · [Formules Excel pour les minimums et les multiples](https://gist.github.com/macouinea-web/7f4fed826cd50f7d485618513fa088b7)
 
 Ouvrez **cartons.html** dans un navigateur récent. Le fichier fonctionne hors ligne. Il ne demande ni compte ni envoi de vos tarifs. Seul le lien vers les formules ouvre un site externe.
 
@@ -80,7 +80,7 @@ Pour 400 pièces, A vend 100 pièces à 39 CHF et B en vend 150 à 41 CHF. Si le
 ## Avant de commander
 
 - Utilisez le prix HT du carton entier pour un article équivalent, dans la même devise (CHF). Vérifiez le conditionnement et les règles de commande.
-- Le nombre de cartons est le premier multiple autorisé qui couvre le besoin et le minimum. Un minimum de 5 et un multiple de 3 exigent au moins 6 cartons.
+- Le nombre de cartons est le premier multiple autorisé qui couvre le besoin et le minimum. Un minimum de 5 et un multiple de 3 exigent au moins 6 cartons. Si votre fournisseur accepte 5 cartons puis des ajouts de 3 (5, 8, 11…), utilisez plutôt la seconde formule du guide Excel en haut de page. Le calculateur ne traite pas cette règle.
 - Le calcul compare la dépense immédiate, hors livraison, taxes, paliers, remises et valeur du stock restant. Chaque offre couvre seule le besoin.
 
 ## Signaler un problème
