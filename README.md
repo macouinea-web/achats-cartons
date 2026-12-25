@@ -4,6 +4,8 @@
 
 Ouvrez **cartons.html** dans un navigateur récent. Le fichier fonctionne hors ligne. Il ne demande ni compte ni envoi de vos tarifs. Seul le lien vers les formules ouvre un site externe.
 
+**Vous comparez des catalogues entiers ?** [Donner mon avis en trois questions](https://docs.google.com/forms/d/e/1FAIpQLSfWgy0QNuS7of3jfeRcagczRI-5GJUfE9QGDO3GvdMWBichGA/viewform?hl=fr) sur une version pour Excel et CSV. Aucune inscription, aucun fichier à transmettre. Vos réponses ne sont pas publiques. Le calculateur reste gratuit.
+
 ## Quand 400 boîtes coûtent moins que 380
 
 Le 25 décembre 2026, le simulateur de la [référence PF50 chez RAJA Suisse](https://www.rajapack.ch/fr_CH/caisses-cartons-containers/caisses-boites-specifiques/caisse-carton-brune-pour-produits-plats_skuPF50.html) affichait ces montants pour des colis de 20 boîtes.
@@ -29,6 +31,6 @@ Pour 400 pièces, A vend 100 pièces à 39 CHF et B en vend 150 à 41 CHF. Si le
 - Le nombre de cartons est le premier multiple autorisé qui couvre le besoin et le minimum. Un minimum de 5 et un multiple de 3 exigent au moins 6 cartons.
 - Le calcul compare la dépense immédiate, hors livraison, taxes, paliers, remises et valeur du stock restant. Chaque offre couvre seule le besoin.
 
-## Ce calcul vous sert-il en achats ?
+## Signaler un problème
 
-Un [retour public](https://github.com/macouinea-web/achats-cartons/issues/new) sur le nombre de références à comparer et la fréquence de cette décision aiderait à savoir si une comparaison par lot serait utile. Ne publiez aucun tarif, document ni nom de fournisseur.
+[Ouvrir un ticket public sur GitHub](https://github.com/macouinea-web/achats-cartons/issues/new) avec un exemple fictif. Ne partagez aucun document, tarif confidentiel ou nom de fournisseur.
