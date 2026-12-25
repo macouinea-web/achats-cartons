@@ -6,6 +6,26 @@ Ouvrez **cartons.html** dans un navigateur récent. Le fichier fonctionne hors l
 
 **Vous comparez des catalogues entiers ?** Le prototype ci-dessous analyse deux tarifs du même fournisseur. Cette fonction est à l’étude et ne fait pas partie du téléchargement gratuit.
 
+[Demander un essai sur deux tarifs fictifs](https://github.com/macouinea-web/achats-cartons/issues/new?title=Demande%20d%E2%80%99essai%20sur%20donn%C3%A9es%20fictives&body=Je%20souhaite%20tester%20la%20comparaison%20de%20deux%20tarifs%20fictifs.%20Merci%20de%20me%20r%C3%A9pondre%20ici.%0A%0AFormat%20souhait%C3%A9%20(CSV%20ou%20Excel)%20%3A%20%0APoint%20%C3%A0%20v%C3%A9rifier%20(exemple%20fictif%20uniquement)%20%3A%20) · Gratuit, sans engagement. Ce lien ouvre un **ticket public sur GitHub**. Un compte est nécessaire. Indiquez seulement le format et le calcul à vérifier. Ne joignez aucun fichier, nom, prix réel ou donnée de contact. La réponse se fera sur place. Pour donner un avis sans compte, utilisez le questionnaire plus bas.
+
+<details>
+<summary>Cas suisse · Pourquoi 1,35 CHF de plus par panneau peut changer la commande de 2 599,40 CHF</summary>
+
+Sur la référence 24028, les grilles de base [Rigips Suisse 2026](https://www.rigips.ch/domains/rigips_ch/appBuilder/file.cfc?id=30118&lang=fr&method=get#page=64) et [2027](https://www.rigips.ch/fr/produits/liste-de-prix) indiquent respectivement 66,70 CHF par pièce en paquet de 2 et 68,05 CHF en palette de 48. Ces éditions prennent effet le 1er février de chaque année. Elles ne sont pas deux offres disponibles simultanément.
+
+**Refaire le calcul gratuit.** Dans le champ « Prix du carton », entrez le prix de l’emballage entier. Pour A, saisissez **133,40** et **2** pièces. Pour B, **3266,40** et **48** pièces. Réglez les deux minimums et les deux multiples sur **1**.
+
+| Besoin fictif | Avant | Après | Pièces restantes après | Écart HT |
+|---|---:|---:|---:|---:|
+| 10 panneaux | 667,00 | 3 266,40 | 38 | +2 599,40 CHF |
+| 48 panneaux | 3 201,60 | 3 266,40 | 0 | +64,80 CHF |
+
+Pour dix panneaux, la hausse du prix sur les pièces utilisées représente **13,50 CHF**. Les **2 585,90 CHF** restants correspondent à 38 panneaux en stock. Avant de négocier une remise, demandez le prix livré de dix panneaux et les frais de déconditionnement.
+
+Simulation en emballages entiers, hors transport, ajustements intermédiaires, rabais et TVA. Vérifiez si la palette est réellement indivisible. Aucune économie garantie ni affiliation au fabricant.
+
+</details>
+
 <details>
 <summary>Voir le résultat sur 16 références fictives · 7 comparées, 9 à vérifier</summary>
 
