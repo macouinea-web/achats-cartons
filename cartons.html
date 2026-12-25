@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Comparateur de cartons et minimums de commande</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw 5vw;max-width:1020px;background:#faf9f5;color:#192e37;font:16px/1.45 system-ui;font-variant-numeric:tabular-nums}h1{font:normal clamp(30px,5vw,54px)/1.1 Georgia;margin:.4em 0}small{font-weight:700;letter-spacing:.12em}section{display:grid;grid-template-columns:1fr 1fr;gap:1em}article{background:white;border:1px solid #ccd5d5;padding:1em;border-radius:12px}h2{margin:0 0 .5em;font-size:1.18em}label{display:flex;align-items:center;justify-content:space-between;gap:.4em;margin:.45em 0}input,button{font:inherit;color:inherit;padding:.42em;border:1px solid #94a9ae;border-radius:6px;background:white}input{text-align:right;width:39%;min-width:0;color:#165a80}button{cursor:pointer;padding:.5em .9em}button:hover{background:#ddede7}output{display:block;padding:1em 0 0;border-top:1px solid #ccd5d5;margin-top:1em}strong{font-size:1.4em;display:block}#decision{padding:1em 1.3em;background:#113d41;color:white;border-radius:12px;margin:1em 0}#decision strong{color:#bcf2d5}input[aria-invalid=true]{border:2px solid #bf4829}footer{color:#415961;font-size:.9em}a{color:#155b76}@media(max-width:700px){section{grid-template-columns:1fr}body{padding:18px}}@media print{button,a{display:none}#decision,#decision strong{color:black}article{break-inside:avoid}}
+article{min-width:0}strong,output{overflow-wrap:anywhere}</style>
+<small>ACHATS &nbsp; / &nbsp; CONDITIONNEMENT</small>
+<h1>Quelle offre coûte le moins<br>en cartons entiers ?</h1>
+<p>Comparez deux offres pour le même article. Prix HT par carton en CHF, hors frais et remises. Les chiffres de départ sont fictifs.</p>
+<label><b>Besoin en pièces</b><input id="q" inputmode="numeric" value="400"></label>
+<section></section>
+<div id="decision" role="status"></div>
+<button id="reset">Reprendre l’exemple</button> <button onclick="window.print()">Imprimer</button>
+<footer><p>Minimum et multiple en cartons. Mettez 1 si la contrainte est absente. Un minimum de 5 avec un multiple de 3 impose au moins 6 cartons. Confirmez ces conditions avec le fournisseur.</p>
+<p>Le surplus reste en stock. Le calcul compare la dépense immédiate, sans valoriser ce stock. Les prix par pièce sont arrondis à l’affichage. Calcul hors ligne, sans enregistrement.</p>
+<a href="https://gist.github.com/macouinea-web/7f4fed826cd50f7d485618513fa088b7" target="_blank" rel="noreferrer">Voir les formules Excel sans minimum ou donner un avis public sans données confidentielles</a></footer>
+<script>
+const get=id=>document.getElementById(id), names=['Prix du carton (CHF)','Pièces par carton','Minimum de cartons','Multiple de cartons'];
+for(const k of ['A','B'])document.querySelector('section').insertAdjacentHTML('beforeend','<article><h2>Offre '+k+'</h2>'+names.map((s,i)=>'<label>'+s+'<input aria-label="'+s+' '+k+'" inputmode="'+(i?'numeric':'decimal')+'" id="'+k+i+'"></label>').join('')+'<output id="'+k+'"></output></article>');
+function read(id){
+ const el=get(id),s=el.value.trim(),price=id.endsWith('0'),v=price?Math.round(Number(s.replace(',','.'))*100):Number(s);
+ const ok=(price?/^[0-9]{1,6}([.,][0-9]{1,2})?$/:/^[0-9]{1,7}$/).test(s)&&v>0;
+ el.setAttribute('aria-invalid',String(!ok));return ok?BigInt(v):0n
+}
+function fmt(x,d=2){return (x/10n**BigInt(d)).toLocaleString('fr-CH')+','+String(x%10n**BigInt(d)).padStart(d,'0')}
+function update(){
+ const q=read('q'),[a,b]=['A','B'].map(k=>{
+ const [p,n,m,r]=names.map((_,i)=>read(k+i)),out=get(k);out.textContent='';
+ if(!q||!p||!n||!m||!r)return null;
+ const need=(q+n-1n)/n,c=((need>m?need:m)+r-1n)/r*r,total=c*p;
+ out.innerHTML='<strong>'+fmt(total)+' CHF</strong>Cartons à payer · '+c+'<br>Pièces en surplus · '+(c*n-q)+'<br>CHF / pièce '+(p*10000n<n?'&lt; 0,000001':'≈ '+fmt((p*10000n+n/2n)/n,6));
+ return {p,n,total}
+ }),d=get('decision');
+ if(!a||!b){d.textContent='Vérifiez les champs encadrés. Entiers de 1 à 9 999 999 et prix de 0,01 à 999 999,99 CHF.';return}
+ const diff=a.total-b.total,unit=a.p*b.n-b.p*a.n;
+ d.innerHTML='<strong>'+(diff===0n?'Même dépense pour les deux offres':'Offre '+(diff>0n?'B':'A')+' · '+fmt(diff>0n?diff:-diff)+' CHF de moins')+'</strong>'+(unit*diff<0n?'Le prix à la pièce le plus bas donne la facture la plus élevée. Vérifiez si le multiple ou le minimum est négociable.':'Comparez aussi le surplus et les frais de livraison.');
+}
+function reset(){get('q').value=400;for(const [k,values] of Object.entries({A:[39,100,1,2],B:[41,150,1,2]}))values.forEach((v,i)=>get(k+i).value=v);update()}
+get('reset').onclick=reset;document.addEventListener('input',update);reset();
+</script></html>
